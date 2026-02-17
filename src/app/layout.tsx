@@ -31,7 +31,7 @@ export default function RootLayout({
             >
                 <CyberBackground />
                 <Sidebar />
-                <main className="flex-1 md:ml-64 p-8 relative overflow-hidden">
+                <main className="flex-1 md:ml-64 p-8 pt-20 md:pt-8 relative overflow-hidden">
                     {children}
                 </main>
             </body>
