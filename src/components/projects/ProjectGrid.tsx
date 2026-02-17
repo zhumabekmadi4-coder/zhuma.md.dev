@@ -85,9 +85,24 @@ export function ProjectGrid() {
                                 ))}
                             </div>
 
-                            <BioButton variant="outline" className="w-full text-xs">
-                                Run Diagnostics
-                            </BioButton>
+                            <div className="flex gap-2 mt-auto">
+                                {project.link ? (
+                                    <a
+                                        href={project.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="w-full"
+                                    >
+                                        <BioButton variant="outline" className="w-full text-xs group-hover:bg-primary/10 group-hover:text-primary group-hover:border-primary/50 transition-all">
+                                            Visit Project
+                                        </BioButton>
+                                    </a>
+                                ) : (
+                                    <BioButton variant="outline" className="w-full text-xs">
+                                        Run Diagnostics
+                                    </BioButton>
+                                )}
+                            </div>
                         </div>
                     </motion.div>
                 ))}

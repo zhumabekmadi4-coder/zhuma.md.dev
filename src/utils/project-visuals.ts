@@ -24,6 +24,27 @@ export function getProjectBackground(projectId: string): string {
         </svg>
       `;
       break;
+    case "justoffer":
+      // Professional / Document
+      colors = { primary: "#3b82f6", secondary: "#1d4ed8" }; // Blue
+      bgPattern = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+          <path d="M6 4h20v24H6z" fill="none" stroke="${colors.primary}" stroke-opacity="0.2"/>
+          <path d="M10 10h12M10 16h12M10 22h8" stroke="${colors.secondary}" stroke-opacity="0.3"/>
+        </svg>
+      `;
+      break;
+    case "qaz-bikesh":
+      // Eco / Bike
+      colors = { primary: "#10b981", secondary: "#34d399" }; // Green/Teal
+      bgPattern = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+          <circle cx="10" cy="20" r="6" stroke="${colors.primary}" stroke-opacity="0.2"/>
+          <circle cx="22" cy="20" r="6" stroke="${colors.primary}" stroke-opacity="0.2"/>
+          <path d="M10 20l6-10h6l6 10" stroke="${colors.secondary}" stroke-opacity="0.2" fill="none"/>
+        </svg>
+      `;
+      break;
     case "kaya-delilah":
       // Luxury / Geometric
       colors = { primary: "#f59e0b", secondary: "#78350f" }; // Gold/Amber

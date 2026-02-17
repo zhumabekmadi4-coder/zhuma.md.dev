@@ -7,6 +7,7 @@ export interface Project {
     status: "Live" | "Development" | "Concept";
     image?: string;
     folderName?: string; // To link to local folder if needed
+    link?: string;
 }
 
 export const projects: Project[] = [
@@ -17,7 +18,8 @@ export const projects: Project[] = [
         category: "Web",
         techStack: ["Next.js", "Supabase", "Tailwind"],
         status: "Live",
-        folderName: "medsak" // or spina-clinic
+        folderName: "medsak", // or spina-clinic
+        link: "https://sakclinic.kz/ru"
     },
     {
         id: "neuro-balance",
@@ -25,9 +27,30 @@ export const projects: Project[] = [
         description: "AI-driven rehabilitation and balance tracking platform.",
         category: "Web",
         techStack: ["React", "Python", "TensorFlow"],
-        status: "Development",
+        status: "Live",
+        link: "https://neurobalance-web.netlify.app/",
         folderName: "qazbikesh" // Placeholder based on earlier search, might be wrong but list includes it.
         // Actually "Нейро Баланс (Pending location check)"
+    },
+    {
+        id: "justoffer",
+        title: "JustOffer",
+        description: "Modern job offer platform connecting talent with opportunities.",
+        category: "Web",
+        techStack: ["Next.js", "Tailwind", "Supabase"],
+        status: "Live",
+        link: "https://justoffer-web.pages.dev/",
+        folderName: "justoffer"
+    },
+    {
+        id: "qaz-bikesh",
+        title: "Qaz Bikesh",
+        description: "Eco-friendly bike sharing startup platform for Kazakhstan.",
+        category: "Web",
+        techStack: ["Vue.js", "Node.js", "MongoDB"],
+        status: "Live",
+        link: "https://qazbikesh.netlify.app/",
+        folderName: "qazbikesh"
     },
 
     {
@@ -46,7 +69,8 @@ export const projects: Project[] = [
         category: "Bot",
         techStack: ["Python", "Aiogram", "OpenAI"],
         status: "Live",
-        folderName: "calorie-bot"
+        folderName: "calorie-bot",
+        link: "https://t.me/my_new_calorie_bot"
     },
     {
         id: "tarot-bot",
@@ -55,7 +79,8 @@ export const projects: Project[] = [
         category: "Bot",
         techStack: ["Python", "GPT-4", "Stable Diffusion"],
         status: "Live",
-        folderName: "ai_tarot_bot"
+        folderName: "ai_tarot_bot",
+        link: "https://t.me/Taro_AI_2026_bot"
     },
     {
         id: "skuf-scanner",
@@ -64,7 +89,8 @@ export const projects: Project[] = [
         category: "Bot",
         techStack: ["Python", "OpenCV", "Telegram API"],
         status: "Live",
-        folderName: "skuf_scanner_bot"
+        folderName: "skuf_scanner_bot",
+        link: "https://t.me/Skuf_skaner_bot"
     },
     {
         id: "content-gen-bot",
