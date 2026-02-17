@@ -46,15 +46,18 @@ export function ProjectGrid() {
 
 
                         <div
-                            className="h-48 relative overflow-hidden group-hover:scale-105 transition-transform duration-500"
-                            style={{ background: getProjectBackground(project.id) }}
+                            className="h-48 relative overflow-hidden group-hover:scale-105 transition-transform duration-500 bg-black"
+                            style={{
+                                backgroundImage: getProjectBackground(project.id),
+                                backgroundSize: "cover, cover, 32px 32px, cover"
+                            }}
                         >
-                            <div className="absolute inset-0 bg-grid-pattern opacity-30 mix-blend-overlay" />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                            {/* Overlay for better text readability */}
+                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
 
-                            <div className="absolute bottom-4 left-4 right-4 translate-y-4 group-hover:translate-y-0 transition-transform">
-                                <span className="text-4xl font-bold font-orbitron text-white/10 group-hover:text-white/30 transition-colors">
-                                    {project.title.substring(0, 2).toUpperCase()}
+                            <div className="absolute bottom-4 left-4 right-4 translate-y-2 group-hover:translate-y-0 transition-transform">
+                                <span className="text-3xl font-bold font-orbitron text-white/20 group-hover:text-white/80 transition-colors block">
+                                    {project.title}
                                 </span>
                             </div>
                         </div>

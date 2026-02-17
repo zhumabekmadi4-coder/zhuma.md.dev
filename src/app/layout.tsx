@@ -15,7 +15,7 @@ const orbitron = Orbitron({
 });
 
 export const metadata: Metadata = {
-    title: "Qaz Bikesh | Bio-Tech OS",
+    title: "ZHUMA.MD | Critical-System Architect",
     description: "Продвинутый интерфейс портфолио Zhuman - Digital Architect & MedTech Пионер.",
 };
 

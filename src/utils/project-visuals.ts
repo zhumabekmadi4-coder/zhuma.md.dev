@@ -1,25 +1,69 @@
+import svgToDataUri from "mini-svg-data-uri";
+
 export function getProjectBackground(projectId: string): string {
-    // Deterministic hash from string
-    const hash = projectId.split("").reduce((acc, char) => {
-        return char.charCodeAt(0) + ((acc << 5) - acc);
-    }, 0);
+  let bgPattern = "";
+  let colors = { primary: "", secondary: "" };
 
-    const hue1 = Math.abs(hash % 360);
-    const hue2 = (hue1 + 40) % 360;
+  switch (projectId) {
+    case "medsak":
+      // Medical Pulse / Grid
+      colors = { primary: "#06b6d4", secondary: "#3b82f6" }; // Cyan/Blue
+      bgPattern = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="${colors.primary}" stroke-opacity="0.2">
+          <path d="M0 .5H31.5V32"/>
+        </svg>
+      `;
+      break;
+    case "neuro-balance":
+      // Neural Network dots
+      colors = { primary: "#8b5cf6", secondary: "#d946ef" }; // Purple/Pink
+      bgPattern = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+          <circle cx="10" cy="10" r="2" fill="${colors.primary}" fill-opacity="0.3"/>
+          <circle cx="22" cy="22" r="1.5" fill="${colors.secondary}" fill-opacity="0.3"/>
+        </svg>
+      `;
+      break;
+    case "kaya-delilah":
+      // Luxury / Geometric
+      colors = { primary: "#f59e0b", secondary: "#78350f" }; // Gold/Amber
+      bgPattern = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+          <path d="M20 0L40 20L20 40L0 20z" fill="none" stroke="${colors.primary}" stroke-opacity="0.2"/>
+        </svg>
+      `;
+      break;
+    case "calorie-bot":
+    case "tarot-bot":
+    case "skuf-scanner":
+    case "content-gen-bot":
+      // Matrix / Digital Rain
+      colors = { primary: "#10b981", secondary: "#065f46" }; // Emerald/Green
+      bgPattern = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+           <rect width="2" height="2" x="2" y="2" fill="${colors.primary}" fill-opacity="0.4"/>
+           <rect width="2" height="2" x="8" y="8" fill="${colors.primary}" fill-opacity="0.2"/>
+           <rect width="2" height="2" x="14" y="6" fill="${colors.primary}" fill-opacity="0.3"/>
+        </svg>
+      `;
+      break;
+    default:
+      // Generic Tech
+      colors = { primary: "#64748b", secondary: "#475569" };
+      bgPattern = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="${colors.primary}" stroke-opacity="0.1">
+          <path d="M0 .5H31.5V32"/>
+        </svg>
+      `;
+  }
 
-    // Cyberpunk/Dark theme colors
-    const color1 = `hsl(${hue1}, 70%, 20%)`;
-    const color2 = `hsl(${hue2}, 90%, 10%)`;
-    const accent = `hsl(${hue1}, 100%, 60%)`;
+  const svgBg = svgToDataUri(bgPattern);
 
-    return `
-        linear-gradient(135deg, ${color1} 0%, ${color2} 100%),
-        radial-gradient(circle at 50% 0%, ${accent}10 0%, transparent 50%),
-        repeating-linear-gradient(45deg, ${accent}05 0px, ${accent}05 1px, transparent 1px, transparent 10px)
-    `;
-}
-
-export function getProjectIcon(category: string) {
-    // This could return an icon name or component, but for now we'll stick to styles
-    return category === "Bot" ? "🤖" : "🌐";
+  // Return a complex layered background
+  return `
+    radial-gradient(circle at 100% 100%, ${colors.secondary}20 0%, transparent 50%),
+    radial-gradient(circle at 0% 0%, ${colors.primary}20 0%, transparent 50%),
+    url("${svgBg}"),
+    linear-gradient(to bottom, #000000ee, #000000aa)
+  `;
 }

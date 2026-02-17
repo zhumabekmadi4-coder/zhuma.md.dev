@@ -29,15 +29,7 @@ export const projects: Project[] = [
         folderName: "qazbikesh" // Placeholder based on earlier search, might be wrong but list includes it.
         // Actually "Нейро Баланс (Pending location check)"
     },
-    {
-        id: "qaz-bikesh",
-        title: "Qaz Bikesh",
-        description: "Eco-friendly bike sharing startup platform for Kazakhstan.",
-        category: "Web",
-        techStack: ["Next.js", "Maps API", "Stripe"],
-        status: "Live",
-        folderName: "qazbikesh"
-    },
+
     {
         id: "kaya-delilah",
         title: "Kaya Delilah",
